@@ -1310,16 +1310,16 @@ html.is-held .site-header {
   stroke-linejoin: round;
 }
 
-/* The little line drawings draw themselves in, then the arms wave and the heart beats gently */
+/* The little line drawings draw themselves in, then the wheel turns and the heart beats gently */
 .funding-icon .draw {
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
   animation: funding-draw 1.6s ease forwards;
 }
 
-.funding-icon .arm {
-  transform-origin: 32px 26px;
-  animation: funding-draw 1.6s ease forwards, funding-wave 2.4s ease-in-out 1.6s infinite;
+.funding-icon .wheel {
+  transform-origin: 25px 44px;
+  animation: funding-roll 6s linear 1.6s infinite;
 }
 
 .funding-icon .heart {
@@ -1332,9 +1332,8 @@ html.is-held .site-header {
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes funding-wave {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-8deg); }
+@keyframes funding-roll {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes funding-beat {
@@ -1375,7 +1374,7 @@ html.is-held .site-header {
 
 @media (prefers-reduced-motion: reduce) {
   .funding-icon .draw,
-  .funding-icon .arm,
+  .funding-icon .wheel,
   .funding-icon .heart {
     animation: none;
     stroke-dashoffset: 0;
