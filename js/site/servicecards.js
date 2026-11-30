@@ -1,5 +1,6 @@
-/* Front page service cards: on touch screens (no hover), the first tap opens a card's
-   examples and Refer now link; tapping the open card again goes to the service page. */
+/* Front page cards on touch screens (no hover). Service cards: the first tap opens a card's
+   examples and Refer now link; tapping the open card again goes to the service page.
+   Who we see cards: a tap shows or hides the explanation. */
 (function () {
   'use strict';
 
@@ -21,6 +22,18 @@
       });
       card.classList.add('is-open');
       link.setAttribute('aria-expanded', 'true');
+    });
+  });
+
+  /* Who we see: tapping an NDIS or Support at Home photo shows or hides its explanation */
+  var funding = document.querySelectorAll('.funding-card');
+
+  Array.prototype.forEach.call(funding, function (card) {
+    card.addEventListener('click', function () {
+      var opening = !card.classList.contains('is-open');
+      Array.prototype.forEach.call(funding, function (other) { other.classList.remove('is-open'); });
+      if (opening) card.classList.add('is-open');
+      else card.blur();
     });
   });
 })();

@@ -1226,6 +1226,167 @@ html.is-held .site-header {
   font-weight: 700;
 }
 
+/* Who we see: NDIS and Support at Home photo cards. A coloured panel with the explanation
+   slides up on hover (or on tap on touch screens), with a referral button under each card. */
+
+.home-funding {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 56rem;
+  margin: var(--space-7) auto 0;
+}
+
+@media (min-width: 44rem) {
+  .home-funding {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.funding-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.funding-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 1rem 2.5rem rgb(12 86 97 / 0.15);
+}
+
+.funding-card:focus-visible {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 4px;
+}
+
+.funding-card > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.funding-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(12 86 97 / 0) 40%, rgb(12 86 97 / 0.8) 100%);
+}
+
+.funding-label {
+  position: absolute;
+  left: var(--space-6);
+  right: var(--space-6);
+  bottom: var(--space-6);
+  color: var(--color-white);
+  transition: opacity 250ms ease;
+}
+
+.funding-label h3,
+.funding-info h3 {
+  color: var(--color-white);
+  font-size: 1.6rem;
+}
+
+.funding-icon {
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: var(--space-3);
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The little line drawings draw themselves in, then the arms wave and the heart beats gently */
+.funding-icon .draw {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: funding-draw 1.6s ease forwards;
+}
+
+.funding-icon .arm {
+  transform-origin: 32px 26px;
+  animation: funding-draw 1.6s ease forwards, funding-wave 2.4s ease-in-out 1.6s infinite;
+}
+
+.funding-icon .heart {
+  stroke: #cfe0c9;
+  transform-origin: 32px 40px;
+  animation: funding-draw 1.6s ease 0.4s forwards, funding-beat 2s ease-in-out 2s infinite;
+}
+
+@keyframes funding-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes funding-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes funding-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.funding-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: rgb(12 86 97 / 0.92);
+  color: #e6f0ee;
+  transform: translateY(100%);
+  transition: transform 400ms ease;
+}
+
+.funding-card:hover .funding-info,
+.funding-card:focus .funding-info,
+.funding-card.is-open .funding-info {
+  transform: translateY(0);
+}
+
+.funding-card:hover .funding-label,
+.funding-card:focus .funding-label,
+.funding-card.is-open .funding-label {
+  opacity: 0;
+}
+
+.funding-card:hover > img,
+.funding-card.is-open > img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funding-icon .draw,
+  .funding-icon .arm,
+  .funding-icon .heart {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .funding-info,
+  .funding-card > img {
+    transition: none;
+  }
+}
+
 .help-list {
   display: grid;
   gap: 0 var(--space-7);
