@@ -24,7 +24,6 @@
     { url: 'process.html', label: 'How it works', icon: 'chart', words: 'how it works process steps what to expect first appointment waiting wait times' },
     { url: 'faq.html', label: 'Questions people ask', icon: 'message', words: 'faq faqs questions answers' },
     { url: 'team.html', label: 'Our team', icon: 'users', words: 'team our team staff people therapist therapists who owner owners principal jake chelsie chelsea meet choose' },
-    { url: 'about.html', label: 'About us', icon: 'info', words: 'about us who we are practice how we work' },
     { url: 'privacy.html', label: 'Privacy', icon: 'lock', words: 'privacy personal information data' },
     { url: 'complaints.html', label: 'Complaints and feedback', icon: 'alertCircle', words: 'complaint complaints feedback unhappy concern' },
     { url: 'accessibility.html', label: 'Accessibility', icon: 'eye', words: 'accessibility accessible interpreter interpreters auslan large print' },

@@ -38,49 +38,6 @@
    ]
   },
   {
-   "url": "about.html",
-   "title": "About us",
-   "heading": "About Allied With You",
-   "sections": [
-    {
-     "id": "",
-     "title": "About Allied With You",
-     "kind": "page",
-     "text": "A small, local occupational therapy practice that works alongside the people we see, their families and the professionals around them. At home Across the Northern Rivers and the Gold Coast In the community At the shops, on the bus, at work, wherever it happens By telehealth Anywhere in Australia, when that suits better About Allied With You, an occupational therapy practice in the Northern Rivers and Gold Coast, and how we work with clients, families and carers."
-    },
-    {
-     "id": "whoAre",
-     "title": "Who we are",
-     "kind": "section",
-     "text": "Allied With You is an occupational therapy practice working with people across the Northern Rivers and the Gold Coast , and by telehealth anywhere in Australia. We help people manage everyday tasks, stay safe at home and keep doing the things that matter to them. That might mean building skills after an illness or injury, finding the right equipment, making changes around the home, or writing a clear report so the right support can be funded. Most of our work happens where life happens: in your home, out in your community, or by telehealth when that suits better."
-    },
-    {
-     "id": "teamTitle",
-     "title": "Owned and run by Jake and Chelsie",
-     "kind": "section",
-     "text": "Our two occupational therapists. When you work with us, you work with one of them. Jake Co-Director | Occupational Therapist Chelsie Co-Director | Occupational Therapist"
-    },
-    {
-     "id": "whoWork",
-     "title": "Who we work with",
-     "kind": "section",
-     "text": "We see people paying privately, people using a Support at Home package, and NDIS participants. Family members, carers and support coordinators are welcome to get in touch on someone's behalf. Make a referral . Paying privately Ask us about costs Support at Home Through My Aged Care NDIS participants Self managed and plan managed"
-    },
-    {
-     "id": "approachTitle",
-     "title": "How we work",
-     "kind": "section",
-     "text": "Five things you can expect from us, whoever you see and wherever we meet. We listen first The first part of any work together is understanding your life: your routines, the people around you, what you enjoy and what's become difficult. Goals are set in your words, not ours. We work where life happens A kitchen, a bathroom, the bus stop down the road. Seeing how things work in real places makes our advice more useful and easier to put into practice. We keep it practical Recommendations should be things you can actually do, afford and keep using. If something isn't working, we change it. We work with your team With your permission, we talk to family, carers, support coordinators and other therapists, so everyone is working towards the same thing. We're upfront about costs You'll know what something costs before it happens, and what a report or assessment is for before we start writing it."
-    },
-    {
-     "id": "wantTalkThrough",
-     "title": "Want to talk it through?",
-     "kind": "section",
-     "text": "If you're wondering whether occupational therapy could help, send us a message. There's no need to have it all worked out first."
-    }
-   ]
-  },
-  {
    "url": "team.html",
    "title": "Our team",
    "heading": "Our team",

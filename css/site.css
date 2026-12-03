@@ -3404,8 +3404,7 @@ main .is-found {
 }
 
 /*
-  Desktop menu: the links spread evenly across the space between the logo and the
-  referral button, rather than bunching up at the right.
+  Desktop menu: the links sit together on the right, beside the referral button.
 */
 @container header (min-width: 77.5625rem) {
   .site-header .wrap {
@@ -3422,9 +3421,8 @@ main .is-found {
     display: flex;
     flex: 1;
     align-items: center;
-    justify-content: space-between;
-    max-width: 52rem;
-    margin-inline: auto;
+    justify-content: flex-end;
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
   }
 
   .nav-actions {
@@ -4165,5 +4163,105 @@ html.contrast-high :focus-visible {
 
   details > *:not(summary) {
     display: block !important;
+  }
+}
+/* Menu dropdowns (Services: NDIS and Support at Home). On wide screens a small panel opens
+   under the word on hover, focus or tap; in the phone menu the links are ordinary tiles. */
+.nav-drop-btn {
+  display: none;
+}
+
+@container header (max-width: 77.5rem) {
+  .nav-drop,
+  .nav-sub {
+    display: contents;
+  }
+}
+
+@container header (min-width: 77.5625rem) {
+  .nav-drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-drop > a {
+    padding-right: 0.35rem;
+  }
+
+  .nav-drop-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-deep);
+    cursor: pointer;
+  }
+
+  .nav-drop-btn:hover {
+    background: var(--color-sage-soft);
+  }
+
+  .nav-caret {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--speed) var(--ease);
+  }
+
+  .nav-drop:hover .nav-caret,
+  .nav-drop.is-open .nav-caret {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  .nav-sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 13rem;
+    margin-top: 0.4rem;
+    padding: 0.5rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    box-shadow: 0 0.75rem 2rem rgb(12 86 97 / 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.35rem);
+    transition: opacity 180ms var(--ease), transform 220ms var(--ease), visibility 0s linear 220ms;
+  }
+
+  /* An invisible strip so the panel stays open while the mouse moves down to it */
+  .nav-sub::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.6rem;
+    height: 0.6rem;
+  }
+
+  .nav-drop:hover .nav-sub,
+  .nav-drop:focus-within .nav-sub,
+  .nav-drop.is-open .nav-sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 180ms var(--ease), transform 220ms var(--ease), visibility 0s;
+  }
+
+  .nav-sub a {
+    display: block;
+    white-space: nowrap;
   }
 }

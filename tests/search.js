@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PAGES = [
-  'index.html', 'about.html', 'team.html', 'services.html', 'services/assessments.html', 'services/independence.html', 'services/home.html',
+  'index.html', 'team.html', 'services.html', 'services/assessments.html', 'services/independence.html', 'services/home.html',
   'services/technology.html', 'services/therapy.html', 'services/reports.html', 'ndis.html', 'myagedcare.html', 'process.html',
   'northernrivers.html', 'goldcoast.html', 'fees.html', 'funding.html', 'firstvisit.html', 'referrers.html', 'easyread.html', 'glossary.html', 'faq.html', 'referrals.html', 'contact.html', 'privacy.html', 'complaints.html', 'accessibility.html'
 ];
@@ -92,7 +92,7 @@ module.exports = async function search(ctx) {
   if (ctx.browser) {
     const { open } = require('./page');
     const p = await open(ctx, 1280);
-    await p.goto(ctx.base + 'about.html', { waitUntil: 'networkidle' });
+    await p.goto(ctx.base + 'team.html', { waitUntil: 'networkidle' });
     await p.keyboard.press('Control+k');
     if (!(await p.evaluate(() => document.querySelector('#siteSearch[open]') && document.activeElement.id === 'siteSearchInput'))) failures.push('Control K does not open search with the box focused');
     await p.keyboard.type('cancel');

@@ -74,7 +74,7 @@ module.exports = async function helpers(ctx) {
 
   /* Text size and contrast, chosen on a computer and remembered */
   const d = await open(ctx, 1366);
-  await d.goto(ctx.base + 'about.html', { waitUntil: 'networkidle' });
+  await d.goto(ctx.base + 'team.html', { waitUntil: 'networkidle' });
   await d.click('#displayButton');
   await d.check('#displayPanel input[value="large"]');
   await d.check('#displayPanel input[value="high"]');

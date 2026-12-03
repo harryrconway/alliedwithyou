@@ -30,10 +30,14 @@
   applyDisplay(display);
 
   const NAV = [
-    { key: 'about', href: 'about.html', label: 'About', icon: 'info' },
     { key: 'team', href: 'team.html', label: 'Our team', icon: 'users' },
-    { key: 'services', href: 'services.html', label: 'Services', icon: 'clipboard' },
-    { key: 'ndis', href: 'ndis.html', label: 'NDIS', icon: 'target' },
+    {
+      key: 'services', href: 'services.html', label: 'Services', icon: 'clipboard',
+      children: [
+        { key: 'ndis', href: 'ndis.html', label: 'NDIS', icon: 'target' },
+        { key: 'myagedcare', href: 'myagedcare.html', label: 'Support at Home', icon: 'home' }
+      ]
+    },
     { key: 'faq', href: 'faq.html', label: 'FAQs', icon: 'message' },
     { key: 'contact', href: 'contact.html', label: 'Contact', icon: 'mail' }
   ];
@@ -54,9 +58,18 @@
     at the bottom only show there; on wide screens the links sit in the header as usual.
   */
   function header() {
-    const links = NAV.map(
-      (item, i) => html`<a href="${root + item.href}" ${here(item.key)} style="--i:${i}">${icon(item.icon)}<span>${item.label}</span></a>`
-    );
+    /* A menu item with children becomes a dropdown on wide screens; on phones its links sit
+       in the menu grid alongside the others */
+    let i = 0;
+    const link = (item) => html`<a href="${root + item.href}" ${here(item.key)} style="--i:${i++}">${icon(item.icon)}<span>${item.label}</span></a>`;
+    const links = NAV.map((item) => {
+      if (!item.children) return link(item);
+      const top = link(item);
+      return html`<div class="nav-drop">
+        ${top}<button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="navSub-${item.key}"><span class="sr-only">Show ${item.label} menu</span><span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-sub" id="navSub-${item.key}">${item.children.map(link)}</div>
+      </div>`;
+    });
     return html`<div class="wrap">
       <a class="brand" href="${root}index.html" aria-label="Allied With You, home">
         <img src="${root}images/logomark.svg" alt="" width="42" height="42">
@@ -106,7 +119,6 @@
         <div>
           <h2>Explore</h2>
           <ul>
-            <li><a href="${root}about.html">About us</a></li>
             <li><a href="${root}team.html">Our team</a></li>
             <li><a href="${root}services.html">Services</a></li>
             <li><a href="${root}ndis.html">NDIS participants</a></li>
@@ -296,6 +308,40 @@
     /* Search opened from the header closes the menu first */
     head.querySelector('#siteSearchButton').addEventListener('click', () => setOpen(false, false), true);
     AWY.closeMenu = () => setOpen(false, false);
+
+    /* Dropdowns on wide screens: open on hover, or with their arrow button for keyboards and
+       touch screens, and close on Escape or a click elsewhere */
+    const drops = AWY.$$('.nav-drop', head);
+    const setDrop = (drop, openIt) => {
+      drop.classList.toggle('is-open', openIt);
+      drop.querySelector('.nav-drop-btn').setAttribute('aria-expanded', String(openIt));
+    };
+    drops.forEach((drop) => {
+      drop.querySelector('.nav-drop-btn').addEventListener('click', () => {
+        const openIt = !drop.classList.contains('is-open');
+        drops.forEach((d) => setDrop(d, false));
+        setDrop(drop, openIt);
+      });
+      /* On touch screens a first tap on the menu word opens the dropdown rather than leaving the page */
+      drop.querySelector(':scope > a').addEventListener('click', (event) => {
+        if (open || !window.matchMedia('(hover: none)').matches || drop.classList.contains('is-open')) return;
+        event.preventDefault();
+        drops.forEach((d) => setDrop(d, false));
+        setDrop(drop, true);
+      });
+    });
+    document.addEventListener('click', (event) => {
+      drops.forEach((d) => { if (!d.contains(event.target)) setDrop(d, false); });
+    });
+    head.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      drops.forEach((d) => {
+        if (d.classList.contains('is-open')) {
+          setDrop(d, false);
+          d.querySelector('.nav-drop-btn').focus();
+        }
+      });
+    });
 
     const onScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
